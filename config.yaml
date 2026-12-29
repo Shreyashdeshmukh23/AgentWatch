@@ -1,0 +1,12 @@
+provider: mock            # mock | ollama | openai
+model: mock-model         # e.g. a model name you have pulled in Ollama
+temperature: 0.7
+max_rounds: 4             # coder -> tester -> reviewer rounds
+checkpoint_k: 7           # predict after this many steps (7 = two full rounds)
+risk_threshold: 0.5
+sandbox: docker           # docker | subprocess (subprocess is NOT safe for real models)
+sandbox_timeout: 10
+docker_image: python:3.12-slim
+tasks_file: data/sample_tasks.jsonl
+traces_file: data/traces/traces.jsonl
+model_file: models/model.joblib
