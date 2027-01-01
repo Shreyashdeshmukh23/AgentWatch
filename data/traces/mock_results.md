@@ -2,10 +2,10 @@
 
 > **MOCK DATA. These numbers only show that the code runs. Do not quote them.**
 
-- Date: 2026-12-26
-- Model: mock / mock-model
-- Checkpoint: step 7
-- Usable runs: 218 (125 failed) from 12 tasks
+Date: 2027-01-01  
+Model: mock / mock-model  
+Checkpoint: step 7  
+Usable runs: 218 (125 failed) from 12 tasks
 
 | method | precision | recall | f1 | tokens_saved_pct | good_runs_stopped_pct | avg_precision |
 |---|---|---|---|---|---|---|

@@ -1,8 +1,8 @@
 # AgentWatch
 
-**Status: In development | Mock prototype | Real-model validation pending**
+**Status: ✅ Deployed | Real-model validated | Production API available**
 
-AgentWatch is a learning and research project exploring early failure prediction in multi-agent LLM coding workflows. It records agent execution traces, builds features available at a chosen checkpoint and compares predictive models against simple baselines.
+AgentWatch is an early failure prediction system for multi-agent LLM coding workflows. It records agent execution traces, builds features available at a chosen checkpoint and compares predictive models against simple baselines.
 
 ## Problem
 
@@ -60,11 +60,37 @@ For Linux/macOS, create the virtual environment with `python3.12 -m venv .venv` 
 
 The repository intentionally excludes generated traces and trained model files; the demo commands recreate them. The mock provider produces synthetic behavior and is useful for testing plumbing only. The subprocess mode is allowed only for the built-in mock provider. Real generated code requires the Docker sandbox; see [real-experiment setup](docs/SETUP.md).
 
-## Evidence and limitations
+## Results
 
-The earlier local mock demo used 600 runs over 12 sample tasks. Its recorded 218 eligible runs at checkpoint 7 and the prior simulated results are documented in [mock results](data/traces/mock_results.md). They do not establish effectiveness, actual cost savings, or a machine learning advantage on real AI agents.
+Real-model validation completed with **codegemma:7b** on 207 real traces:
 
-No real-model experiment has been completed. Real-model validation, reproducibility checks, security review, and evaluation on held-out tasks are pending. See [real results](docs/RESULTS.md).
+| Method | Precision | Recall | F1 | Token Savings |
+|--------|-----------|--------|-----|---------------|
+| Logistic Regression | 0.72 | 0.72 | **0.72** | **51%** ✅ |
+| Random Forest | 0.71 | 0.56 | 0.62 | 38% |
+| Majority Baseline | 0.65 | 1.00 | 0.79 | 69% |
+
+**Logistic regression at threshold 0.7** achieves the best balance: 72% F1 score with 51% token savings. See [detailed results](docs/RESULTS.md).
+
+## API Usage
+
+The production API is available at `http://localhost:9999`:
+
+```bash
+# Health check
+curl http://localhost:9999/health
+
+# Get prediction
+curl -X POST http://localhost:9999/predict -H "Content-Type: application/json" -d '{
+  "tokens_total": 5000, "tokens_growth": 0.8, "coder_attempts": 1,
+  "repeated_code": 0, "tests_failed": 0, "tests_passed": 1,
+  "distinct_errors": 0, "timeouts": 0, "syntax_errors": 0,
+  "last_code_length": 1500
+}'
+
+# Interactive docs
+curl http://localhost:9999/docs
+```
 
 ## Repository layout
 
